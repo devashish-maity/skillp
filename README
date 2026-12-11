@@ -1,0 +1,64 @@
+Student Management API (FastAPI)
+
+A simple CRUD REST API built with FastAPI to create, read, update and delete student records. Data is stored in an in-memory Python dictionary (resets when the server restarts).
+
+Tech Stack
+Python 3
+FastAPI
+Pydantic
+Uvicorn
+Project Structure
+.
+├── main.py            # FastAPI app and endpoints
+├── requirements.txt   # Python dependencies
+├── .gitignore         # Files/folders Git should ignore (venv, cache)
+└── README.md
+Setup and Run Locally
+Clone the repository
+bash
+git clone https://github.com/<your-username>/<repo-name>.git
+cd <repo-name>
+Create and activate a virtual environment
+bash
+python -m venv venv
+
+# Windows
+venv\Scripts\activate
+
+# macOS / Linux
+source venv/bin/activate
+Install dependencies
+bash
+pip install -r requirements.txt
+Start the server
+bash
+uvicorn main:app --reload
+Open the interactive docs
+Swagger UI: http://127.0.0.1:8000/docs
+ReDoc: http://127.0.0.1:8000/redoc
+API Endpoints
+Method	Endpoint	Description
+GET	/get-student/{student_id}	Get a student by ID
+GET	/get-by-name/{student_id}?name=goku	Find a student by name
+POST	/create-student/{student_id}	Create a new student
+PUT	/update-student/{student_id}	Update a student's details (partial update)
+DELETE	/delete-student/{student_id}	Delete a student
+Example Request Body (POST)
+json
+{
+  "name": "vegeta",
+  "age": 25,
+  "year": "final"
+}
+Example Request Body (PUT)
+
+Send only the fields you want to change:
+
+json
+{
+  "age": 26
+}
+Future Improvements
+Connect to a database (MySQL / SQLite) instead of in-memory storage
+Return proper HTTP status codes using HTTPException
+Add authentication
